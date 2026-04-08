@@ -1,46 +1,75 @@
-# Getting Started with Create React App
+# Login modular con CRUD y decorador
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Proyecto en React + TypeScript que implementa:
 
-## Available Scripts
+- Login modular con validación de credenciales.
+- Clase `UserStore` con operaciones CRUD y logs simulando llamadas HTTP.
+- Decorador para enriquecer automáticamente los usuarios creados.
+- Estructura simple y modular en carpetas `components`, `interfaces`, `data` y `utils`.
 
-In the project directory, you can run:
+## Estructura
 
-### `npm start`
+```text
+src/
+  components/
+  data/
+  interfaces/
+  utils/
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Cómo ejecutar
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+En la carpeta del proyecto:
 
-### `npm test`
+```bash
+npm install
+npm start
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+La aplicación abrirá en `http://localhost:3000`.
 
-### `npm run build`
+## Cómo probar el login
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Puedes iniciar sesión con cualquiera de estos usuarios mock:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- `ana@email.com` / `1234`
+- `luis@email.com` / `abcd`
+- `marta@email.com` / `pass123`
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Si las credenciales son correctas, se muestra un mensaje de éxito y la app redirige al panel principal.  
+Si son incorrectas, se muestra un mensaje de error.
 
-### `npm run eject`
+## Cómo probar el CRUD
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+Después del login verás botones para probar:
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- `Crear usuario`
+- `Buscar Ana`
+- `Actualizar primero`
+- `Eliminar último`
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+Cada acción usa la clase `UserStore` y deja un log en consola simulando llamadas:
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+- `GET`
+- `POST`
+- `PATCH`
+- `DELETE`
 
-## Learn More
+## Decorador
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+El método `create` de `UserStore` está decorado desde `src/utils/decorators.ts`.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Cuando se crea un usuario, se agregan automáticamente:
+
+- `role: "user"`
+- `createdAt: Date.now()`
+
+Esto se hace sin cambiar la lógica principal del método `create`.
+
+## Scripts útiles
+
+```bash
+npm start
+npm test
+npm run build
+```
